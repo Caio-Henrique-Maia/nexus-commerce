@@ -13,7 +13,7 @@
     </parent>
 
     <groupId>com.nexus</groupId>
-    <artifactId>nexus-commerce-orders</artifactId>
+    <artifactId>orders</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>nexus-commerce</name>
     <description>Enterprise Transaction and Payment Platform</description>
