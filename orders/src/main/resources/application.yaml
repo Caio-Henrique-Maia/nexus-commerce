@@ -2,6 +2,8 @@ spring:
   application:
     name: orders-application
 
+
+
   datasource:
     url: jdbc:postgresql://${ORDERS_HOST}:${ORDERS_PORT}/${ORDERS_DATABASE}
     username: ${ORDERS_USERNAME}
@@ -22,10 +24,10 @@ spring:
     password: ${RABBIT_PASSWORD}
     virtual-host: ${RABBIT_VIRTUAL_HOST}
 
-  broker:
-    queue:
-      orders:
-        name: ${ORDERS-QUEUE-NAME}
+broker:
+  queue:
+    orders:
+      name: ${ORDERS_QUEUE_NAME}
 
 server:
   port: 8080

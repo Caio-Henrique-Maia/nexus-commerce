@@ -1,8 +1,6 @@
 package com.nexus.commerce.payments.services;
 
-import com.nexus.commerce.payments.dto.PaymentRequest;
-import com.nexus.commerce.payments.domain.entity.Payment;
-import com.nexus.commerce.payments.mappers.PaymentMapper;
+import com.nexus.commerce.payments.dto.OrderRequest;
 import com.nexus.commerce.payments.repositories.PaymentRepository;
 import com.nexus.commerce.payments.producers.PaymentProducer;
 import lombok.RequiredArgsConstructor;
@@ -17,14 +15,14 @@ public class PaymentService {
 
     private final PaymentRepository repository;
     private final PaymentProducer producer;
-    private final PaymentMapper mapper;
 
     @Transactional
-    public void save(PaymentRequest dto) {
-        Payment payment = mapper.toEntity(dto);
+    public void save(OrderRequest dto) {
+        //Payment payment = mapper.toEntity(dto);
         producer.publishPayment(dto);
-        repository.save(payment);
+        //repository.save(payment);
         // TODO: FAZER UM RETORNO
+        log.info("metodo não falhou");
     }
 
 }

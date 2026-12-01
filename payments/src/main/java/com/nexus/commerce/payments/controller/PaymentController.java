@@ -1,6 +1,6 @@
 package com.nexus.commerce.payments.controller;
 
-import com.nexus.commerce.payments.dto.PaymentRequest;
+import com.nexus.commerce.payments.dto.OrderRequest;
 import com.nexus.commerce.payments.services.PaymentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -19,7 +19,7 @@ public class PaymentController {
     private final PaymentService service;
 
     @PostMapping()
-    public ResponseEntity<Void> save(@RequestBody @Valid PaymentRequest dto) {
+    public ResponseEntity<Void> save(@RequestBody @Valid OrderRequest dto) {
         service.save(dto);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
