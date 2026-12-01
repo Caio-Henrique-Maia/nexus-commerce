@@ -1,6 +1,6 @@
 spring:
   application:
-    name: nexus-commerce-orders
+    name: orders-application
 
   datasource:
     url: jdbc:postgresql://${ORDERS_HOST}:${ORDERS_PORT}/${ORDERS_DATABASE}
@@ -17,10 +17,15 @@ spring:
     locations: classpath:db/migration
 
   rabbitmq:
-    address: ${RABBIT_ADDRESS}
+    addresses: ${RABBIT_ADDRESS}
     username: ${RABBIT_USERNAME}
     password: ${RABBIT_PASSWORD}
     virtual-host: ${RABBIT_VIRTUAL_HOST}
+
+  broker:
+    queue:
+      orders:
+        name: ${ORDERS-QUEUE-NAME}
 
 server:
   port: 8080

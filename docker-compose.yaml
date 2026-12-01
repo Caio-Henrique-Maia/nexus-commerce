@@ -1,4 +1,3 @@
-
 services:
   orders-db:
     image: postgres:18
@@ -14,7 +13,7 @@ services:
     volumes:
       - orders_pg_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -27,9 +26,19 @@ services:
         PORT: 8080
     container_name: nexus-commerce-orders
     environment:
+      ## Spring
       SPRING_DATASOURCE_URL: jdbc:postgresql://orders-db:5432/${ORDERS_DATABASE}
       SPRING_DATASOURCE_USERNAME: ${ORDERS_USERNAME}
       SPRING_DATASOURCE_PASSWORD: ${ORDERS_PASSWORD}
+
+      #Rabbit
+      RABBIT_ADDRESS: ${RABBIT_ADDRESS}
+      RABBIT_USERNAME: ${RABBIT_USERNAME}
+      RABBIT_PASSWORD: ${RABBIT_PASSWORD}
+      RABBIT_VIRTUAL_HOST: ${RABBIT_VIRTUAL_HOST}
+
+      ORDERS_QUEUE_NAME: ${ORDERS_QUEUE_NAME}
+
     depends_on:
       orders-db:
         condition: service_healthy
@@ -50,7 +59,7 @@ services:
     volumes:
       - payments_pg_data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      test: [ "CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB" ]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -66,6 +75,15 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://payments-db:5432/${PAYMENTS_DATABASE}
       SPRING_DATASOURCE_USERNAME: ${PAYMENTS_USERNAME}
       SPRING_DATASOURCE_PASSWORD: ${PAYMENTS_PASSWORD}
+
+      #Rabbit
+      RABBIT_ADDRESS: ${RABBIT_ADDRESS}
+      RABBIT_USERNAME: ${RABBIT_USERNAME}
+      RABBIT_PASSWORD: ${RABBIT_PASSWORD}
+      RABBIT_VIRTUAL_HOST: ${RABBIT_VIRTUAL_HOST}
+
+      ORDERS_QUEUE_NAME: ${ORDERS_QUEUE_NAME}
+
     depends_on:
       payments-db:
         condition: service_healthy

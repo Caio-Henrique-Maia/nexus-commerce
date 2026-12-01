@@ -1,0 +1,27 @@
+package com.nexus.orders.controller;
+
+import com.nexus.orders.dto.OrderRequest;
+import com.nexus.orders.services.OrderService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RequiredArgsConstructor
+@RestController
+@RequestMapping("/api/orders")
+public class OrderController {
+
+    private final OrderService orderService;
+
+    @PostMapping()
+    public ResponseEntity<Void> saveOrder(@RequestBody @Valid List<OrderRequest> dto) {
+        orderService.saveOrder(dto);
+        return ResponseEntity.accepted().build();
+    }
+}

@@ -1,6 +1,6 @@
 spring:
   application:
-    name: nexus-commerce-payments
+    name: payments-application
 
   datasource:
     url: jdbc:postgresql://${PAYMENTS_HOST}:${PAYMENTS_PORT}/${PAYMENTS_DATABASE}
@@ -21,6 +21,11 @@ spring:
     username: ${RABBIT_USERNAME}
     password: ${RABBIT_PASSWORD}
     virtual-host: ${RABBIT_VIRTUAL_HOST}
+
+  broker:
+    queue:
+      orders:
+        name: ${ORDERS-QUEUE-NAME}
 
 server:
   port: 8081
