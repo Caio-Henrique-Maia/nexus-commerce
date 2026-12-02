@@ -19,7 +19,7 @@ public class PaymentProducer {
     void init() {
         rabbitTemplate.setReturnsCallback(r ->
                 log.error("Mensagem não roteada: {} | exchange='{}' | key='{}' | motivo={}",
-                        r.getMessage(), r.getExchange(), r.getRoutingKey(), r.getReplyText()));
+                        r.getMessage(), r.getExchange(), r.getRoutingKey(), r.getReplyText())); // TODO: CASO FALHAR USAR ESSE METODO AQUI PARA MELHORAR
     }
 
     @Value("${ORDERS_QUEUE_NAME}")

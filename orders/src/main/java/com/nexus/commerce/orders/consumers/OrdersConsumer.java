@@ -16,6 +16,8 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class OrdersConsumer {
 
+    //TODO: MELHORAR ESSE CONSUMO
+
     private final OrderService service;
     private final OrderRepository repository;
 

@@ -56,6 +56,7 @@ services:
       RABBIT_VIRTUAL_HOST: ${RABBIT_VIRTUAL_HOST}
 
       ORDERS_QUEUE_NAME: ${ORDERS_QUEUE_NAME}
+      PAYMENTS_QUEUE_NAME: ${PAYMENTS_QUEUE_NAME}
 
     depends_on:
       orders-db:
@@ -101,6 +102,7 @@ services:
       RABBIT_VIRTUAL_HOST: ${RABBIT_VIRTUAL_HOST}
 
       ORDERS_QUEUE_NAME: ${ORDERS_QUEUE_NAME}
+      PAYMENTS_QUEUE_NAME: ${PAYMENTS_QUEUE_NAME}
 
     depends_on:
       payments-db:

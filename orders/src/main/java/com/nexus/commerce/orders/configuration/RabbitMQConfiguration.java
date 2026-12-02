@@ -16,7 +16,7 @@ public class RabbitMQConfiguration {
     private String queueName;
 
     @Bean
-    public Queue queue() {
+    public Queue ordersQueue() {
         return new Queue(queueName, true);
     }
 
