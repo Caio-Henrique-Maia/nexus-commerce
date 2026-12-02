@@ -20,15 +20,17 @@ public class PaymentService {
 
     @Transactional
     public void save(PaymentRequest dto) {
+
         Payment payment = new Payment();
         payment.setOrderId(dto.orderId());
-        payment.setPaidAmount(dto.paidAmount());
-        payment.setPaymentMethod(dto.paymentMethod());
+        payment.setPaidAmount(dto.totalAmount());
         payment.setPaymentStatus(PaymentStatus.CONFIRMED);
+
+        // TODO: AJUSTAR PARA REFLETIR O NOME DTO
+        //payment.setPaymentMethod(dto.paymentMethod());
 
         producer.publishPayment(dto);
         repository.save(payment);
-        // TODO: SETAR TODOS OS CAMPOS
         log.info("Payment saved");
     }
 
