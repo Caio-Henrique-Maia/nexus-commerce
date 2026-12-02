@@ -1,6 +1,8 @@
 package com.nexus.commerce.payments.services;
 
-import com.nexus.commerce.payments.dto.OrderRequest;
+import com.nexus.commerce.payments.domain.entity.Payment;
+import com.nexus.commerce.payments.domain.enums.PaymentStatus;
+import com.nexus.commerce.payments.dto.PaymentRequest;
 import com.nexus.commerce.payments.repositories.PaymentRepository;
 import com.nexus.commerce.payments.producers.PaymentProducer;
 import lombok.RequiredArgsConstructor;
@@ -17,12 +19,17 @@ public class PaymentService {
     private final PaymentProducer producer;
 
     @Transactional
-    public void save(OrderRequest dto) {
-        //Payment payment = mapper.toEntity(dto);
+    public void save(PaymentRequest dto) {
+        Payment payment = new Payment();
+        payment.setOrderId(dto.orderId());
+        payment.setPaidAmount(dto.paidAmount());
+        payment.setPaymentMethod(dto.paymentMethod());
+        payment.setPaymentStatus(PaymentStatus.CONFIRMED);
+
         producer.publishPayment(dto);
-        //repository.save(payment);
-        // TODO: FAZER UM RETORNO
-        log.info("metodo não falhou");
+        repository.save(payment);
+        // TODO: SETAR TODOS OS CAMPOS
+        log.info("Payment saved");
     }
 
 }

@@ -1,6 +1,6 @@
 package com.nexus.commerce.payments.producers;
 
-import com.nexus.commerce.payments.dto.OrderRequest;
+import com.nexus.commerce.payments.dto.PaymentRequest;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -25,8 +25,7 @@ public class PaymentProducer {
     @Value("${ORDERS_QUEUE_NAME}")
     private String routingKey;
 
-    public void publishPayment(OrderRequest dto) { // Still testing
-        log.info("Routing key definido: {}", routingKey);
+    public void publishPayment(PaymentRequest dto) { // Still testing
         rabbitTemplate.convertAndSend("", routingKey, dto);
     }
 

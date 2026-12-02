@@ -48,7 +48,6 @@ public class Payment {
 
     @PrePersist
     private void setPaymentStatusAndExpiration() {
-        this.paymentStatus = PaymentStatus.PENDING;
         this.expiresAt = Instant.now().plus(2, ChronoUnit.DAYS);
     }
 

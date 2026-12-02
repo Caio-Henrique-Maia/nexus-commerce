@@ -5,6 +5,7 @@ import com.nexus.commerce.orders.domain.entity.OrderItem;
 import com.nexus.commerce.orders.domain.entity.Product;
 import com.nexus.commerce.orders.domain.enums.OrderStatus;
 import com.nexus.commerce.orders.dto.OrderRequest;
+import com.nexus.commerce.orders.exception.ResourceNotFoundException;
 import com.nexus.commerce.orders.repositories.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,6 +23,11 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final ProductService productService;
 
+
+    public Order findByIdOrThrow(Long id){
+        return orderRepository.findById(id)
+                .orElseThrow(()-> new ResourceNotFoundException("Order not found"));
+    }
 
     @Transactional
     public void saveOrder(List<OrderRequest> dtoList) {
