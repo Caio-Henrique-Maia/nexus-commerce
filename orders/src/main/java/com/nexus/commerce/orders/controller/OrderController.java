@@ -20,7 +20,7 @@ public class OrderController {
     private final OrderService orderService;
 
     @PostMapping()
-    public ResponseEntity<Void> saveOrder(@RequestBody @Valid List<OrderRequest> dto) {
+    public ResponseEntity<Void> saveOrder(@RequestBody @Valid List<@Valid OrderRequest> dto) {
         orderService.saveOrder(dto);
         return ResponseEntity.accepted().build();
     }

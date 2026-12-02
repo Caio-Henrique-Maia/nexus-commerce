@@ -33,7 +33,11 @@ public class ProductService {
     }
 
     public void saveProduct(ProductRequest dto) {
-        productRepository.save(productMapper.toEntity(dto));
+        Product product = productMapper.toEntity(dto);
+        if (dto.stockQuantity() == null) {
+            product.setStockQuantity(0);
+        }
+        productRepository.save(product);
     }
 
 }

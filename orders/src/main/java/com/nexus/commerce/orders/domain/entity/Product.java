@@ -26,7 +26,6 @@ public class Product {
     @Column(name = "price", nullable = false, precision = 12, scale = 2)
     private BigDecimal price;
 
-    // Estoque inicializado em zero para novas instâncias Java.
-    @Column(name = "stock_quantity", nullable = false)
-    private Integer stockQuantity = 0;
+    @Column(name = "stock_quantity")
+    private Integer stockQuantity;
 }

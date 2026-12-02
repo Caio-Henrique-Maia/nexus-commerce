@@ -10,11 +10,11 @@ import java.math.BigDecimal;
 
 public record ProductRequest(
         @NotBlank(message = "Please inform a name")
-        @Size(min = 5, max = 150, message = "The ")
+        @Size(min = 5, max = 150, message = "The name must be between 5 and 150 characters")
         String name,
         @PositiveOrZero(message = "The price must be a positive value")
         BigDecimal price,
         @Nullable // Nullabe pq a entidade já persiste o default 0
-        Integer stock
+        Integer stockQuantity
 ) {
 }
