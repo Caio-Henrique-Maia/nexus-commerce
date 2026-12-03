@@ -5,13 +5,11 @@ import com.nexus.commerce.orders.domain.entity.OrderItem;
 import com.nexus.commerce.orders.domain.entity.Product;
 import com.nexus.commerce.orders.domain.enums.OrderStatus;
 import com.nexus.commerce.orders.dto.OrderRequest;
-import com.nexus.commerce.orders.dto.PaymentRequest;
-import com.nexus.commerce.orders.exception.ResourceNotFoundException;
+import com.nexus.commerce.orders.dto.PaymentOrderRequest;
 import com.nexus.commerce.orders.producers.PaymentProducer;
 import com.nexus.commerce.orders.repositories.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -80,6 +78,6 @@ public class OrderService {
         order.setTotalAmount(totalAmount);
 
         orderRepository.save(order);
-        paymentProducer.publishPaymentRequest(new PaymentRequest(order.getId(), order.getTotalAmount()));
+        paymentProducer.publishPaymentRequest(new PaymentOrderRequest(order.getId(), order.getTotalAmount()));
     }
 }

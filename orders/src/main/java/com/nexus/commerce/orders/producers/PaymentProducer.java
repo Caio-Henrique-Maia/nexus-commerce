@@ -1,11 +1,10 @@
 package com.nexus.commerce.orders.producers;
 
-import com.nexus.commerce.orders.dto.PaymentRequest;
+import com.nexus.commerce.orders.dto.PaymentOrderRequest;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Component;
 
 @Slf4j
@@ -18,7 +17,8 @@ public class PaymentProducer {
     @Value("${PAYMENTS_QUEUE_NAME}")
     private String routingKey;
 
-    public void publishPaymentRequest(PaymentRequest dto) {
+    public void publishPaymentRequest(PaymentOrderRequest dto) {
+        log.info(" 1 - Payment producer (orders) chamado, enviando requisição de pagamento para a fila");
         rabbitTemplate.convertAndSend("", routingKey, dto);
     }
 }

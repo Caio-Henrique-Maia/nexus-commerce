@@ -3,5 +3,6 @@ package com.nexus.commerce.orders.domain.enums;
 public enum OrderStatus {
     CREATED,
     PAID,
-    CANCELLED
+    CANCELLED,
+    PENDING_PAYMENT
 }
