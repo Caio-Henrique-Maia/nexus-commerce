@@ -22,7 +22,7 @@ public class PaymentController {
 
     @PostMapping("/attempt")
     public ResponseEntity<PaymentGatewayResponse> savePaymentAttempt(@RequestBody @Valid PaymentGatewayRequest dto) {
-        PaymentGatewayResponse response = service.savePaymentAttempt(dto);
+        PaymentGatewayResponse response = service.savePaymentAttempt(dto, false, null);
 
         if (response.paymentAttemptStatus() == PaymentAttemptStatus.SUCCEEDED) {
             return ResponseEntity.ok(response);

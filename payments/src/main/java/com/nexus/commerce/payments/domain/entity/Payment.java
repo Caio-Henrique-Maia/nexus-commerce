@@ -39,8 +39,8 @@ public class Payment {
     @Column(name = "order_total_amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal orderTotalAmount;
 
-    @Column(name = "paid_amount", precision = 12, scale = 2)
-    private BigDecimal paidAmount;
+    @Column(name = "paid_amount", nullable = false, precision = 19, scale = 2)
+    private BigDecimal paidAmount = BigDecimal.ZERO;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "payment_status", nullable = false, length = 30)

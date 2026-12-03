@@ -3,7 +3,7 @@ CREATE TABLE payments
     id             UUID PRIMARY KEY        DEFAULT gen_random_uuid(),
     order_id       BIGINT         NOT NULL,
     payment_method VARCHAR(30)    NOT NULL,
-    paid_amount    DECIMAL(12, 2) NOT NULL,
+    paid_amount    DECIMAL(12, 2) NOT NULL default 0,
     payment_status VARCHAR(30)    NOT NULL default 'PENDING',
     expires_at     timestamptz,
 

@@ -19,27 +19,23 @@ import org.springframework.stereotype.Component;
 public class OrdersConsumer {
     private final OrderRepository repository;
 
+    private OrderStatus setOrderStatus(PaymentStatus status) {
+        return switch (status) {
+            case CONFIRMED -> OrderStatus.PAID;
+            case CANCELLED -> OrderStatus.CANCELLED;
+            case PARTIALLY_PAID -> OrderStatus.PARTIALLY_PAID;
+            default -> OrderStatus.PENDING_PAYMENT;
+        };
+    }
+
     @RabbitListener(queues = "${ORDERS_QUEUE_NAME}")
     public void listenOrdersPaymentsQueue(@Payload PaymentOrderResponse dto) {
-        log.info("4 - Tentativa de pagamento registrada, consumindo mensagem na fila de orders");
-
         Order order = repository.findById(dto.orderId()).orElse(null);
         if (order == null) {
             log.warn("Order id : {} do not match any existing order", dto.orderId());
             return;
         }
-
-        log.info("Order id : {}", dto.orderId());
-        log.info("Value paid : {}", dto.valuePaid());
-        log.info("Payment status : {}", dto.paymentStatus());
-
-        if (dto.paymentStatus() == PaymentStatus.CONFIRMED) {
-            order.setStatus(OrderStatus.PAID);
-        } else if (dto.paymentStatus() == PaymentStatus.CANCELLED) {
-            order.setStatus(OrderStatus.CANCELLED);
-        } else {
-            order.setStatus(OrderStatus.PENDING_PAYMENT);
-        }
+        order.setStatus(setOrderStatus(dto.paymentStatus()));
         repository.save(order);
     }
 }
