@@ -1,6 +1,7 @@
 package com.nexus.commerce.payments.producers;
 
-import com.nexus.commerce.payments.dto.PaymentRequest;
+import com.nexus.commerce.payments.dto.PaymentOrderRequest;
+import com.nexus.commerce.payments.dto.PaymentOrderResponse;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -11,7 +12,7 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class PaymentProducer {
+public class PaymentOrderProducer {
 
     final RabbitTemplate rabbitTemplate;
 
@@ -25,7 +26,8 @@ public class PaymentProducer {
     @Value("${ORDERS_QUEUE_NAME}")
     private String routingKey;
 
-    public void publishPayment(PaymentRequest dto) { // Still testing
+    public void publishPaymentOrder(PaymentOrderResponse dto) {
+        log.info("3 - Tentativa de pagamento registrada, enviando mensagem para a fila de orders");
         rabbitTemplate.convertAndSend("", routingKey, dto);
     }
 

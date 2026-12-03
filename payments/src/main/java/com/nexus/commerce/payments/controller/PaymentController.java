@@ -1,10 +1,10 @@
 package com.nexus.commerce.payments.controller;
 
-import com.nexus.commerce.payments.dto.PaymentRequest;
+import com.nexus.commerce.payments.dto.PaymentGatewayRequest;
+import com.nexus.commerce.payments.dto.PaymentGatewayResponse;
 import com.nexus.commerce.payments.services.PaymentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,10 +18,10 @@ public class PaymentController {
 
     private final PaymentService service;
 
-    @PostMapping()
-    public ResponseEntity<Void> save(@RequestBody @Valid PaymentRequest dto) {
-        service.save(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).build();
+
+    @PostMapping("/attempt")
+    public ResponseEntity<PaymentGatewayResponse> savePaymentAttempt(@RequestBody @Valid PaymentGatewayRequest dto){
+        return ResponseEntity.ok(service.savePaymentAttempt(dto));
     }
 
 }

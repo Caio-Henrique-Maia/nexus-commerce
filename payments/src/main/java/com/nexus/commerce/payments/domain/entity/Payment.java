@@ -30,13 +30,16 @@ public class Payment {
     private UUID id;
 
     @Column(name = "order_id", nullable = false)
-    private Long orderId; // TODO: ENTENDER COMO FAZER A RELAÇÃO ENTRE AS DUAS ENTIDADES DE PROJETOS DIFERENTES, SOMENTE VIVE O VALOR MESMO?
+    private Long orderId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "payment_method", nullable = false, length = 30)
+    @Column(name = "payment_method", length = 30)
     private PaymentMethod paymentMethod;
 
-    @Column(name = "paid_amount", nullable = false, precision = 12, scale = 2)
+    @Column(name = "order_total_amount", nullable = false, precision = 12, scale = 2)
+    private BigDecimal orderTotalAmount;
+
+    @Column(name = "paid_amount", precision = 12, scale = 2)
     private BigDecimal paidAmount;
 
     @Enumerated(EnumType.STRING)
