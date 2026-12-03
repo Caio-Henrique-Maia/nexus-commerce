@@ -5,4 +5,8 @@ import com.nexus.commerce.payments.dto.PaymentGatewayResponse;
 
 public interface PaymentGateway {
     PaymentGatewayResponse simulate(PaymentGatewayRequest request);
+
+    GatewayMode getGatewayMode();
+
+    void setGatewayMode(GatewayMode mode);
 }

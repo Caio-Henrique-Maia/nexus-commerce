@@ -9,6 +9,7 @@ import com.nexus.commerce.payments.dto.PaymentGatewayRequest;
 import com.nexus.commerce.payments.dto.PaymentGatewayResponse;
 import com.nexus.commerce.payments.dto.PaymentOrderResponse;
 import com.nexus.commerce.payments.exceptions.ResourceNotFoundException;
+import com.nexus.commerce.payments.gateway.GatewayMode;
 import com.nexus.commerce.payments.gateway.SimulatedPaymentGateway;
 import com.nexus.commerce.payments.repositories.PaymentAttemptRepository;
 import com.nexus.commerce.payments.repositories.PaymentRepository;

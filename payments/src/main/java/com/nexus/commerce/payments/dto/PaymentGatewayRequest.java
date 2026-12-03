@@ -1,7 +1,6 @@
 package com.nexus.commerce.payments.dto;
 
 import com.nexus.commerce.payments.domain.enums.PaymentMethod;
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 

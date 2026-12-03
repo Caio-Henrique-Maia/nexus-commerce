@@ -3,6 +3,8 @@ package com.nexus.commerce.payments.controller;
 import com.nexus.commerce.payments.domain.enums.PaymentAttemptStatus;
 import com.nexus.commerce.payments.dto.PaymentGatewayRequest;
 import com.nexus.commerce.payments.dto.PaymentGatewayResponse;
+import com.nexus.commerce.payments.gateway.GatewayMode;
+import com.nexus.commerce.payments.gateway.PaymentGateway;
 import com.nexus.commerce.payments.services.PaymentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +20,13 @@ import java.util.UUID;
 public class PaymentController {
 
     private final PaymentService service;
+    private final PaymentGateway paymentGateway;
 
+    @PutMapping("/gateway/mode")
+    public ResponseEntity<GatewayMode> setMode(@RequestParam GatewayMode mode) {
+        paymentGateway.setGatewayMode(mode);
+        return ResponseEntity.ok(paymentGateway.getGatewayMode());
+    }
 
     @PostMapping("/attempt")
     public ResponseEntity<PaymentGatewayResponse> savePaymentAttempt(@RequestBody @Valid PaymentGatewayRequest dto) {
