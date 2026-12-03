@@ -40,4 +40,10 @@ public class ProductService {
         productRepository.save(product);
     }
 
+    public void addStock(Long productId, Integer valueToAdd) {
+        Product prod = findByIdOrThrow(productId);
+        prod.setStockQuantity(prod.getStockQuantity() + valueToAdd);
+        productRepository.save(prod);
+    }
+
 }
