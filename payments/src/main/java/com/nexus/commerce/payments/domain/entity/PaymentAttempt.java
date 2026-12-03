@@ -1,11 +1,13 @@
 package com.nexus.commerce.payments.domain.entity;
 
 import com.nexus.commerce.payments.domain.enums.PaymentAttemptStatus;
+import com.nexus.commerce.payments.domain.enums.PaymentMethod;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -35,9 +37,16 @@ public class PaymentAttempt {
     @Column(name = "payment_attempt_status", nullable = false, length = 30)
     private PaymentAttemptStatus paymentAttemptStatus;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "payment_attempt_method", nullable = false)
+    private PaymentMethod paymentMethod;
+
     @Column(name = "gateway_transaction_id", length = 300)
     private String gatewayTransactionId;
 
     @Column(name = "failure_reason", length = 400)
     private String failureReason;
+
+    @Column(name = "amount_attempted", precision = 12, scale = 2, nullable = false)
+    private BigDecimal amountAttempted;
 }

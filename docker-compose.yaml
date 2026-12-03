@@ -103,6 +103,7 @@ services:
 
       ORDERS_QUEUE_NAME: ${ORDERS_QUEUE_NAME}
       PAYMENTS_QUEUE_NAME: ${PAYMENTS_QUEUE_NAME}
+      GATEWAY_MODE: ${GATEWAY_MODE}
 
     depends_on:
       payments-db:
