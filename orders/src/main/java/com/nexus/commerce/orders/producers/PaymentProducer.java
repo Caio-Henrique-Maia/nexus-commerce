@@ -18,7 +18,12 @@ public class PaymentProducer {
     private String routingKey;
 
     public void publishPaymentRequest(PaymentOrderRequest dto) {
-        log.info(" 1 - Payment producer (orders) chamado, enviando requisição de pagamento para a fila");
+        log.info("Payment Order Request Enviado");
+
+        log.info("Event id: {}", dto.eventId());
+        log.info("Order id: {}", dto.orderId());
+        log.info("Total amount: {}", dto.totalAmount());
+
         rabbitTemplate.convertAndSend("", routingKey, dto);
     }
 }

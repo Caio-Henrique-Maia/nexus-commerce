@@ -78,6 +78,10 @@ public class OrderService {
         order.setTotalAmount(totalAmount);
 
         orderRepository.save(order);
-        paymentProducer.publishPaymentRequest(new PaymentOrderRequest(order.getId(), order.getTotalAmount()));
+        paymentProducer.publishPaymentRequest(new PaymentOrderRequest(UUID.randomUUID(), order.getId(), order.getTotalAmount()));
+    }
+
+    public void testIdempotency(PaymentOrderRequest dto) {
+        paymentProducer.publishPaymentRequest(dto);
     }
 }
