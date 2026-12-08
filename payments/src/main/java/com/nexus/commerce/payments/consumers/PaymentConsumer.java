@@ -25,7 +25,6 @@ public class PaymentConsumer {
     @Transactional
     @RabbitListener(queues = "${PAYMENTS_QUEUE_NAME}")
     public void listenPaymentsQueue(@Payload PaymentOrderRequest dto) {
-
         log.info("Received payment event: {}", dto.eventId());
 
         if (eventRepository.existsByEventId(dto.eventId())) {

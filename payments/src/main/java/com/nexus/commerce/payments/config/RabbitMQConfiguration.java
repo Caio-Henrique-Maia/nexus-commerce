@@ -1,7 +1,9 @@
 package com.nexus.commerce.payments.config;
 
 import org.springframework.amqp.core.*;
+import org.springframework.amqp.rabbit.core.DeclarationExceptionEvent;
 import org.springframework.amqp.support.converter.JacksonJsonMessageConverter;
+import org.springframework.amqp.support.converter.MessageConverter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,22 +19,21 @@ public class RabbitMQConfiguration {
     private String dlxName;
 
     @Value("${PAYMENTS_DEAD_LETTER_ROUTING_KEY}")
-    private String dlRoutingKey;
+    private String dlqRoutingKey;
 
     @Value("${PAYMENTS_DEAD_LETTER_QUEUE_NAME}")
     private String dlqName;
 
     @Bean
-    public JacksonJsonMessageConverter convertMessage() {
-        JsonMapper mapper = new JsonMapper();
-        return new JacksonJsonMessageConverter(mapper);
+    public MessageConverter jsonMessageConverter() {
+        return new JacksonJsonMessageConverter();
     }
 
     @Bean
     public Queue paymentsQueue() {
         return QueueBuilder.durable(paymentsQueueName)
                 .deadLetterExchange(dlxName)
-                .deadLetterRoutingKey(dlRoutingKey)
+                .deadLetterRoutingKey(dlqRoutingKey)
                 .build(); // Essa é a fila padrão para pagamentos
     }
 
@@ -51,7 +52,7 @@ public class RabbitMQConfiguration {
         return BindingBuilder
                 .bind(paymentsDlq())
                 .to(paymentsDlx())
-                .with(dlRoutingKey); // Aqui que se faz o binding entre o dlq e a dlx
+                .with(dlqRoutingKey); // Aqui que se faz o binding entre o dlq e a dlx
     }
 
 }

@@ -42,7 +42,7 @@ services:
       target: backend
       args:
         PORT: 8080
-    container_name: nexus-commerce-orders
+    container_name: nexus-commerce-orders-app
     environment:
       ## Spring
       SPRING_DATASOURCE_URL: jdbc:postgresql://orders-db:5432/${ORDERS_DATABASE}
@@ -89,7 +89,7 @@ services:
       target: backend
       args:
         PORT: 8081
-    container_name: nexus-commerce-payments
+    container_name: nexus-commerce-payments-app
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://payments-db:5432/${PAYMENTS_DATABASE}
       SPRING_DATASOURCE_USERNAME: ${PAYMENTS_USERNAME}
