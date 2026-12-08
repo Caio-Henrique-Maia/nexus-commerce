@@ -5,6 +5,8 @@ import com.nexus.commerce.payments.domain.entity.ProcessedEvent;
 import com.nexus.commerce.payments.domain.enums.EventType;
 import com.nexus.commerce.payments.domain.enums.PaymentStatus;
 import com.nexus.commerce.payments.dto.PaymentOrderRequest;
+import com.nexus.commerce.payments.exceptions.PermanentPaymentException;
+import com.nexus.commerce.payments.exceptions.TemporaryPaymentException;
 import com.nexus.commerce.payments.repositories.PaymentRepository;
 import com.nexus.commerce.payments.repositories.ProcessedEventRepository;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +25,7 @@ public class PaymentConsumer {
     private final ProcessedEventRepository eventRepository;
 
     @Transactional
-    @RabbitListener(queues = "${PAYMENTS_QUEUE_NAME}")
+    @RabbitListener(queues = "${PAYMENTS_QUEUE_NAME}", containerFactory = "rabbitListenerContainerFactory")
     public void listenPaymentsQueue(@Payload PaymentOrderRequest dto) {
         log.info("Received payment event: {}", dto.eventId());
 
