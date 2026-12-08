@@ -24,7 +24,7 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final ProductService productService;
     private final OrderPaymentProducer orderPaymentProducer;
-
+    private final OrderEventService eventService;
 
     @Transactional
     public void saveOrder(List<OrderRequest> dtoList) {
@@ -78,6 +78,9 @@ public class OrderService {
         order.setTotalAmount(totalAmount);
 
         orderRepository.save(order);
-        orderPaymentProducer.publishPaymentRequest(new PaymentOrderRequest(UUID.randomUUID(), order.getId(), order.getTotalAmount()));
+
+        eventService.saveEventOrderCreated(new PaymentOrderRequest(UUID.randomUUID(), order.getId(), order.getTotalAmount()));
+
+        //orderPaymentProducer.publishPaymentRequest(new PaymentOrderRequest(UUID.randomUUID(), order.getId(), order.getTotalAmount())); isso daqui sai para outro lugar
     }
 }
