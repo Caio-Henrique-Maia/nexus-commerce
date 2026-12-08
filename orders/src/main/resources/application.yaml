@@ -24,6 +24,17 @@ spring:
     password: ${RABBIT_PASSWORD}
     virtual-host: ${RABBIT_VIRTUAL_HOST}
 
+    listener:
+      simple:
+        acknowledge-mode: auto
+        default-requeue-rejected: false
+
+    publisher-confirm-type: correlated
+    publisher-returns: true
+
+    template:
+      mandatory: true
+
 broker:
   queue:
     orders:

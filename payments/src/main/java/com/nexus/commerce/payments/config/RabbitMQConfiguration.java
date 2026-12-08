@@ -6,6 +6,7 @@ import com.nexus.commerce.payments.exceptions.TemporaryPaymentException;
 
 import java.time.Duration;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.core.Binding;
 import org.springframework.amqp.core.BindingBuilder;
 import org.springframework.amqp.core.DirectExchange;
@@ -20,10 +21,12 @@ import org.springframework.amqp.support.converter.JacksonJsonMessageConverter;
 import org.springframework.amqp.support.converter.MessageConverter;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.rabbitmq.autoconfigure.RabbitTemplateCustomizer;
 import org.springframework.boot.rabbitmq.autoconfigure.SimpleRabbitListenerContainerFactoryConfigurer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+@Slf4j
 @Configuration
 public class RabbitMQConfiguration {
 
@@ -40,6 +43,7 @@ public class RabbitMQConfiguration {
     private String dlqName;
 
     /// Aqui é criada a conversão entre os DTO's ou objetos que passarem pela fila, sendo convertido em JSON
+    ///
     /// @return {@link MessageConverter}
     @Bean
     public MessageConverter jsonMessageConverter() {
@@ -93,25 +97,26 @@ public class RabbitMQConfiguration {
     public StatelessRetryOperationsInterceptor paymentRetryInterceptor() {
         return RetryInterceptorBuilder.stateless()
                 .configureRetryPolicy(policy -> policy
-                        .includes(TemporaryPaymentException.class) // Aqui se pode fazer uma conversão em casos de erros temporários para deixar a configuração mais simples e interceptar tudo que precisamos
+                                .includes(TemporaryPaymentException.class) // Aqui se pode fazer uma conversão em casos de erros temporários para deixar a configuração mais simples e interceptar tudo que precisamos
 //                        .excludes(PermanentPaymentException.class) essa configuração foi feita para testar o funcionamento, por padrão as mensagens que lançam exception são jogadas para a DLQ
-                        .maxRetries(3)
-                        .delay(Duration.ofSeconds(2))
-                        .multiplier(2.0)
-                        .maxDelay(Duration.ofSeconds(4))
+                                .maxRetries(3)
+                                .delay(Duration.ofSeconds(2))
+                                .multiplier(2.0)
+                                .maxDelay(Duration.ofSeconds(4))
                 )
                 .recoverer(new RejectAndDontRequeueRecoverer())
                 .build();
     }
 
     /// Aqui se faz a configuração do Listener do Rabbit, é por aqui que a aplicação sabe por onde se conectar ao rabbit e fazer as configurações necessárias
-    /// @param configurer Configuração do factory do broker
-    /// @param connectionFactory Conexão estabelecida entre a aplicação e o broker
-    /// @param messageConverter Conversor de Mensagens para JSON
+    ///
+    /// @param configurer              Configuração do factory do broker
+    /// @param connectionFactory       Conexão estabelecida entre a aplicação e o broker
+    /// @param messageConverter        Conversor de Mensagens para JSON
     /// @param paymentRetryInterceptor Interceptor de retries
     /// @return Objeto do tipo {@link SimpleRabbitListenerContainerFactory} que será avaliado pelo spring ao subir para conexão
     /// @implNote O Spring faz automaticamente a ligação se o nome for "rabbitListenerContainerFactory", se não tiver esse nome pode ter erro ao subir a aplicação, caso se tenha mais de um factory
-    /// @apiNote  Se não for definido um {@link SimpleRabbitListenerContainerFactory} por meio dessas configurações, é possível fazer a configuração a partir do application.yaml
+    /// @apiNote Se não for definido um {@link SimpleRabbitListenerContainerFactory} por meio dessas configurações, é possível fazer a configuração a partir do application.yaml
     @Bean
     public SimpleRabbitListenerContainerFactory rabbitListenerContainerFactory(
             SimpleRabbitListenerContainerFactoryConfigurer configurer,
@@ -128,5 +133,25 @@ public class RabbitMQConfiguration {
         factory.setAdviceChain(paymentRetryInterceptor);
 
         return factory;
+    }
+
+    /// Aqui será feito uma interface de Callback customizada para que se tenha uma telemetria/ log global da aplicação
+    ///
+    /// @return {@link RabbitTemplateCustomizer}
+    @Bean
+    public RabbitTemplateCustomizer rabbitTemplateCustomizer() {
+        return rabbitTemplate -> rabbitTemplate.setReturnsCallback(returned -> {
+
+            var properties = returned.getMessage().getMessageProperties();
+
+            log.warn(
+                    "RabbitMQ returned message | replyCode={} | replyText={} | exchange={} | routingKey={} | messageId={}",
+                    returned.getReplyCode(),
+                    returned.getReplyText(),
+                    returned.getExchange(),
+                    returned.getRoutingKey(),
+                    properties.getMessageId()
+            );
+        });
     }
 }

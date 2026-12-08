@@ -6,7 +6,7 @@ import com.nexus.commerce.orders.domain.entity.Product;
 import com.nexus.commerce.orders.domain.enums.OrderStatus;
 import com.nexus.commerce.orders.dto.OrderRequest;
 import com.nexus.commerce.orders.dto.PaymentOrderRequest;
-import com.nexus.commerce.orders.producers.PaymentProducer;
+import com.nexus.commerce.orders.producers.OrderPaymentProducer;
 import com.nexus.commerce.orders.repositories.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,7 +23,7 @@ public class OrderService {
 
     private final OrderRepository orderRepository;
     private final ProductService productService;
-    private final PaymentProducer paymentProducer;
+    private final OrderPaymentProducer orderPaymentProducer;
 
 
     @Transactional
@@ -78,10 +78,6 @@ public class OrderService {
         order.setTotalAmount(totalAmount);
 
         orderRepository.save(order);
-        paymentProducer.publishPaymentRequest(new PaymentOrderRequest(UUID.randomUUID(), order.getId(), order.getTotalAmount()));
-    }
-
-    public void testIdempotency(PaymentOrderRequest dto) {
-        paymentProducer.publishPaymentRequest(dto);
+        orderPaymentProducer.publishPaymentRequest(new PaymentOrderRequest(UUID.randomUUID(), order.getId(), order.getTotalAmount()));
     }
 }

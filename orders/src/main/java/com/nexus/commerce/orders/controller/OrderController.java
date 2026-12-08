@@ -26,9 +26,4 @@ public class OrderController {
         return ResponseEntity.accepted().build();
     }
 
-    @PostMapping("/test")
-    public ResponseEntity<Void> testIdempotency(@RequestBody PaymentOrderRequest dto) {
-        orderService.testIdempotency(dto);
-        return ResponseEntity.accepted().build();
-    }
 }
