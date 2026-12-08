@@ -31,7 +31,7 @@ public class PaymentOrderProducer {
                 dto,
                 message -> {
                     message.getMessageProperties()
-                            .setMessageId(dto.orderId().toString());
+                            .setMessageId(correlationId);
                     return message;
                 },
                 correlationData
@@ -40,27 +40,15 @@ public class PaymentOrderProducer {
         correlationData.getFuture().whenComplete((confirm, exception) -> {
 
             if (exception != null) { // Erro ao receber confirmação do publicador
-                log.error("Error receiving publisher confirmation. Order ID: {}", dto.orderId(), exception);
+                log.error("Error receiving publisher confirmation. Order ID, correlation: {}", correlationId, exception);
                 return;
             }
             if (!confirm.ack()) { // Confirmação não foi reconhecida (not acknowledge - NACK)
-                log.error("Event ID: {}. Reason: {}", dto.orderId(), confirm.reason());
+                log.error("Event ID: {}. Reason: {}", correlationId, confirm.reason());
                 return;
             }
 
-            var returned = correlationData.getReturned();
-
-            if (returned != null) {
-                log.error("Message returned. Event ID: {}. Exchange: {}. Routing key: {}. Reason: {}",
-                        dto.orderId(),
-                        returned.getExchange(),
-                        returned.getRoutingKey(),
-                        returned.getReplyText()
-                );
-                return;
-            }
-
-            log.info("Message successfully confirmed and routed. Event ID: {}", dto.orderId());
+            log.info("Message successfully confirmed and routed. Event ID: {}", correlationId);
         });
     }
 

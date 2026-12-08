@@ -53,18 +53,6 @@ public class OrderPaymentProducer {
                 return;
             }
 
-            var returned = correlationData.getReturned();
-
-            if (returned != null) { // Não teve erro, nem ACK, nem NACK, mas a resposta retornou
-                log.error("Message returned. Event ID: {}. Exchange: {}. Routing key: {}. Reason: {}",
-                        dto.eventId(),
-                        returned.getExchange(),
-                        returned.getRoutingKey(),
-                        returned.getReplyText()
-                );
-                return;
-            }
-
             log.info("Message successfully confirmed and routed. Event ID: {}", dto.eventId());
         });
     }

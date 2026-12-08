@@ -5,6 +5,7 @@ import com.nexus.commerce.orders.domain.enums.OrderStatus;
 import com.nexus.commerce.orders.domain.enums.PaymentStatus;
 import com.nexus.commerce.orders.dto.PaymentOrderRequest;
 import com.nexus.commerce.orders.dto.PaymentOrderResponse;
+import com.nexus.commerce.orders.exception.TemporaryOrderException;
 import com.nexus.commerce.orders.repositories.OrderRepository;
 import com.nexus.commerce.orders.services.OrderService;
 import lombok.RequiredArgsConstructor;
@@ -12,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
 @Component
@@ -28,14 +30,13 @@ public class OrdersConsumer {
         };
     }
 
-    @RabbitListener(queues = "${ORDERS_QUEUE_NAME}")
+    @Transactional
+    @RabbitListener(queues = "${ORDERS_QUEUE_NAME}", containerFactory = "rabbitListenerContainerFactory")
     public void listenOrdersPaymentsQueue(@Payload PaymentOrderResponse dto) {
-        Order order = repository.findById(dto.orderId()).orElse(null);
-        if (order == null) {
-            log.warn("Order id : {} do not match any existing order", dto.orderId());
-            return;
-        }
+        Order order = repository.findById(dto.orderId()).orElseThrow(() -> new TemporaryOrderException("Order not found: " + dto.orderId()));
+
         order.setStatus(setOrderStatus(dto.paymentStatus()));
         repository.save(order);
+
     }
 }

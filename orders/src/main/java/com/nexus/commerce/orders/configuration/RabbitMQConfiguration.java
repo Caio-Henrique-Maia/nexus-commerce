@@ -1,5 +1,6 @@
 package com.nexus.commerce.orders.configuration;
 
+import com.nexus.commerce.orders.exception.TemporaryOrderException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.core.*;
 import org.springframework.amqp.rabbit.config.RetryInterceptorBuilder;
@@ -70,6 +71,7 @@ public class RabbitMQConfiguration {
     public StatelessRetryOperationsInterceptor ordersRetryInterceptor() {
         return RetryInterceptorBuilder.stateless()
                 .configureRetryPolicy(policy -> policy
+                        .includes(TemporaryOrderException.class)
                         .maxRetries(3)
                         .delay(Duration.ofSeconds(2))
                         .multiplier(2.0)
@@ -84,14 +86,14 @@ public class RabbitMQConfiguration {
             SimpleRabbitListenerContainerFactoryConfigurer configurer,
             ConnectionFactory connectionFactory,
             MessageConverter messageConverter,
-            StatelessRetryOperationsInterceptor paymentRetryInterceptor) {
+            StatelessRetryOperationsInterceptor ordersRetryInterceptor) {
 
         SimpleRabbitListenerContainerFactory factory = new SimpleRabbitListenerContainerFactory();
 
         configurer.configure(factory, connectionFactory);
 
         factory.setMessageConverter(messageConverter);
-        factory.setAdviceChain(paymentRetryInterceptor);
+        factory.setAdviceChain(ordersRetryInterceptor);
 
         return factory;
     }
