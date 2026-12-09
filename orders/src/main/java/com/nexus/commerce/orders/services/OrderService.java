@@ -6,7 +6,6 @@ import com.nexus.commerce.orders.domain.entity.Product;
 import com.nexus.commerce.orders.domain.enums.OrderStatus;
 import com.nexus.commerce.orders.dto.OrderRequest;
 import com.nexus.commerce.orders.dto.PaymentOrderRequest;
-import com.nexus.commerce.orders.producers.OrderPaymentProducer;
 import com.nexus.commerce.orders.repositories.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,8 +22,6 @@ public class OrderService {
 
     private final OrderRepository orderRepository;
     private final ProductService productService;
-    private final OrderPaymentProducer orderPaymentProducer;
-    private final OrderEventService eventService;
 
     @Transactional
     public void saveOrder(List<OrderRequest> dtoList) {
@@ -79,8 +76,13 @@ public class OrderService {
 
         orderRepository.save(order);
 
-        eventService.saveEventOrderCreated(new PaymentOrderRequest(UUID.randomUUID(), order.getId(), order.getTotalAmount()));
+        PaymentOrderRequest paymentRequest = new PaymentOrderRequest(
+                UUID.randomUUID(),
+                order.getId(),
+                order.getTotalAmount()
+        );
 
-        //orderPaymentProducer.publishPaymentRequest(new PaymentOrderRequest(UUID.randomUUID(), order.getId(), order.getTotalAmount())); isso daqui sai para outro lugar
+        //messageEventService.saveEvent(paymentRequest);
+
     }
 }

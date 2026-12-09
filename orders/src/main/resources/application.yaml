@@ -40,5 +40,12 @@ broker:
     orders:
       name: ${ORDERS_QUEUE_NAME}
 
+orders:
+  messaging:
+  poll-interval-ms: 2000
+  max-attempts: 5
+  retry-delay-ms: 5000
+  confirm-timeout-ms: 10000
+
 server:
   port: 8080
